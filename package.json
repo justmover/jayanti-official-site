@@ -1,0 +1,18 @@
+{
+  "name": "jayanti-official-site",
+  "version": "1.0.0",
+  "description": "Jayanti 賽雅媞 - 100% Handmade Organic Skincare",
+  "main": "index.js",
+  "scripts": {
+    "build": "eleventy",
+    "serve": "eleventy --serve --watch",
+    "start": "eleventy --serve --watch",
+    "debug": "DEBUG=* eleventy"
+  },
+  "keywords": ["jayanti", "organic", "skincare", "hong-kong"],
+  "author": "Just Move Limited",
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0"
+  }
+}
