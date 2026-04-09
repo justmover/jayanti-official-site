@@ -1,35 +1,155 @@
-<!DOCTYPE html>
-<html lang="{{ site.language }}">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
-  <meta name="description" content="{{ site.description }}">
-  <link rel="stylesheet" href="/css/main.css">
-</head>
-<body>
-  <header>
-    <nav>
-      <a href="/" class="logo">{{ site.title }}</a>
-      <ul>
-        {% for item in site.navigation %}
-        <li><a href="{{ item.url }}">{{ item.name }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-  </header>
+<!doctype html>
+<html class="no-js" lang="zh-HK">
+    <head>
+        <title>{% if title %}{{ title }} | {% endif %}{{ site.title }}</title>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta name="author" content="{{ site.author }}">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+        <meta name="description" content="{{ site.description }}">
+        <!-- favicon icon -->
+        <link rel="shortcut icon" href="/images/favicon.png">
+        <link rel="apple-touch-icon" href="/images/apple-touch-icon-57x57.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="/images/apple-touch-icon-72x72.png">
+        <link rel="apple-touch-icon" sizes="114x114" href="/images/apple-touch-icon-114x114.png">
+        <!-- google fonts preconnect -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <!-- style sheets and font icons  -->
+        <link rel="stylesheet" href="/css/vendors.min.css"/>
+        <link rel="stylesheet" href="/css/icon.min.css"/>
+        <link rel="stylesheet" href="/css/style.css"/>
+        <link rel="stylesheet" href="/css/responsive.css"/>
+        <link rel="stylesheet" href="/demos/beauty-salon/beauty-salon.css" />
+    </head>
+    <body data-mobile-nav-trigger-alignment="right" data-mobile-nav-style="modern" data-mobile-nav-bg-color="#2E3844" class="custom-cursor">
+        <!-- start cursor -->
+        <div class="cursor-page-inner">
+            <div class="circle-cursor circle-cursor-inner"></div>
+            <div class="circle-cursor circle-cursor-outer"></div>
+        </div>
+        <!-- end cursor -->
+        
+        <!-- start header -->
+        <header> 
+            <!-- start navigation -->
+            <nav class="navbar navbar-expand-lg header-transparent bg-transparent border-bottom border-color-transparent-white-light disable-fixed">
+                <div class="container-fluid">
+                    <div class="col-auto col-xxl-3 col-lg-2 me-lg-0 me-auto">
+                        <a class="navbar-brand" href="/">
+                            <img src="/images/logo.png" alt="{{ site.title }}" class="default-logo" style="max-height: 50px;">
+                            <img src="/images/logo.png" alt="{{ site.title }}" class="alt-logo" style="max-height: 50px;">
+                            <img src="/images/logo.png" alt="{{ site.title }}" class="mobile-logo" style="max-height: 40px;"> 
+                        </a>
+                    </div>
+                    <div class="col-auto menu-order position-static">
+                        <button class="navbar-toggler float-start" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-label="Toggle navigation">
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                            <span class="navbar-toggler-line"></span>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarNav"> 
+                            <ul class="navbar-nav"> 
+                                {% for item in site.navigation %}
+                                <li class="nav-item"><a href="{{ item.url }}" class="nav-link">{{ item.name }}</a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-auto col-xxl-3 col-lg-2 text-end d-none d-sm-flex">
+                        <div class="header-icon">
+                            <div class="d-none d-xxl-inline-block me-25px lg-me-0"><a href="tel:{{ site.company.phone }}" class="widget-text text-white-hover fs-17"><i class="feather icon-feather-phone-call me-10px"></i>{{ site.company.phone }}</a></div>
+                            <div class="header-button"><a href="/contact/" class="btn btn-very-small border-1 btn-transparent-white-light btn-round-edge">聯絡我們</a></div>
+                        </div>  
+                    </div>
+                </div>
+            </nav>
+            <!-- end navigation --> 
+        </header>
+        <!-- end header -->
 
-  <main>
-    {{ content | safe }}
-  </main>
+        <!-- main content -->
+        {{ content | safe }}
+        <!-- end main content -->
 
-  <footer>
-    <p>&copy; copyright {{ site.company.name }} 2025. All rights reserved.</p>
-    <div class="social-links">
-      <a href="{{ site.social.facebook }}">Facebook</a>
-      <a href="{{ site.social.instagram }}">Instagram</a>
-      <a href="{{ site.social.youtube }}">YouTube</a>
-    </div>
-  </footer>
-</body>
+        <!-- start footer -->
+        <footer class="p-0 bg-gradient-blue-ironstone-brown">
+            <div class="pt-40px pb-40px border-bottom border-color-transparent-white-light">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 text-center">
+                            <h6 class="text-white mb-0 alt-font">全手工製作、百分百天然的非一般產品 <a href="/contact/" class="text-white text-decoration-line-bottom-medium d-inline-block">立即預約</a><i class="bi bi-arrow-right align-middle icon-extra-medium ms-10px"></i></h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container">
+                <div class="row justify-content-center pt-55px pb-55px sm-pt-40px sm-pb-40px">
+                    <!-- start footer column -->
+                    <div class="col-lg-3 col-md-12 col-sm-6 last-paragraph-no-margin text-center text-sm-start text-md-center text-lg-start md-mb-30px">
+                        <a href="/" class="footer-logo d-inline-block"><img src="/images/logo.png" alt="{{ site.title }}" style="max-height: 60px;"></a>
+                    </div>
+                    <!-- end footer column -->
+                    <!-- start footer column -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 sm-mb-30px last-paragraph-no-margin text-center text-sm-start">
+                        <span class="d-block text-base-color fs-15 ls-1px mb-5px text-uppercase fw-600">聯絡我們</span>
+                        <p class="lh-30 w-80 text-white lg-w-100">{{ site.company.address }}</p>
+                    </div>
+                    <!-- end footer column -->  
+                    <!-- start footer column -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 xs-mb-30px last-paragraph-no-margin text-center text-sm-start">
+                        <span class="d-block text-base-color fs-15 ls-1px mb-5px text-uppercase fw-600">客戶服務</span>
+                        <a href="tel:{{ site.company.phone }}" class="text-white lh-30">{{ site.company.phone }}</a><br>
+                        <a href="mailto:{{ site.company.email }}" class="text-white">{{ site.company.email }}</a>
+                    </div>
+                    <!-- end footer column -->
+                    <!-- start footer column -->
+                    <div class="col-lg-3 col-md-4 col-sm-6 last-paragraph-no-margin text-center text-sm-start">
+                        <span class="d-block text-base-color fs-15 ls-1px mb-10px text-uppercase fw-600">關注我們</span>
+                        <div class="elements-social social-icon-style-09">
+                            <ul class="medium-icon light">
+                                <li><a class="facebook" href="{{ site.social.facebook }}" target="_blank"><i class="fa-brands fa-facebook-f"></i><span></span></a></li>
+                                <li><a class="instagram" href="{{ site.social.instagram }}" target="_blank"><i class="fa-brands fa-instagram"></i><span></span></a></li>
+                                <li><a class="youtube" href="{{ site.social.youtube }}" target="_blank"><i class="fa-brands fa-youtube"></i><span></span></a></li>  
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- end footer column -->
+                </div>
+            </div>
+            <div class="pt-20px pb-20px border-top border-color-transparent-white-light">
+                <div class="container"> 
+                    <div class="row align-items-center"> 
+                        <div class="col-xxl-8 col-lg-7 text-center text-lg-start md-mb-10px">
+                                <ul class="footer-navbar fs-16"> 
+                                <li class="nav-item"><a href="/" class="nav-link">首頁</a></li>
+                                <li class="nav-item"><a href="/about/" class="nav-link">關於JAYANTI</a></li>
+                                <li class="nav-item"><a href="/gdv/" class="nav-link">氣能掃描</a></li>
+                                <li class="nav-item"><a href="/products/" class="nav-link">產品介紹</a></li>
+                                <li class="nav-item"><a href="/contact/" class="nav-link">公司資料</a></li>
+                            </ul>
+                        </div> 
+                        <div class="col-xxl-4 col-lg-5 fs-16 last-paragraph-no-margin text-white text-center text-lg-start">
+                            <p>&copy; copyright {{ site.company.name }} 2025. All rights reserved.</p>
+                        </div> 
+                    </div> 
+                </div>
+            </div>
+        </footer>
+        <!-- end footer -->
+        
+        <!-- start scroll progress -->
+        <div class="scroll-progress d-none d-xxl-block">
+          <a href="#" class="scroll-top" aria-label="scroll">
+            <span class="scroll-text">Scroll</span><span class="scroll-line"><span class="scroll-point"></span></span>
+          </a>
+        </div>
+        <!-- end scroll progress -->
+        
+        <!-- javascript libraries -->
+        <script type="text/javascript" src="/js/jquery.js"></script>
+        <script type="text/javascript" src="/js/vendors.min.js"></script>
+        <script type="text/javascript" src="/js/main.js"></script>
+    </body>
 </html>
