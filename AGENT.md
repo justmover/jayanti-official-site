@@ -105,7 +105,7 @@ npm run serve    # Dev server with hot reload
 
 ## Content Source
 - Original content extracted from: https://github.com/justmover/jayanti-landing-src
-- Product data available in: `product_data/wix_catalog_products.checked.csv` (outdated, not used)
+- Product data available in: `data/product/wix_catalog_products.checked.csv` 
 
 ## Notes
 - Product page data is outdated and skipped as per requirements
