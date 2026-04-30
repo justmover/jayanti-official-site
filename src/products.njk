@@ -20,96 +20,25 @@ title: 產品介紹
 <section>
     <div class="container">
         <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 transition-inner-all justify-content-center mb-4" data-anime='{ "el": "childs", "translateY": [20, 0], "opacity": [0,1], "duration": 600, "delay": 300, "staggervalue": 300, "easing": "easeOutQuad" }'>
-            <!-- start product item -->
+            {% for collection in catalog %}
+            <!-- start collection item -->
             <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
+                <a href="/products/{{ collection.slug }}/" class="services-box-style-01 hover-box d-block">
                     <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="淨化控油系列">
+                        <img src="{{ collection.image }}" alt="{{ collection.name }}" loading="lazy" onerror="this.src='https://placehold.co/755x510?text=Jayanti'" style="width:100%; height:auto; aspect-ratio:755/510; object-fit:cover;">
                         <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
+                        <div class="position-absolute top-20px right-20px bg-white box-shadow-quadruple-large border-radius-4px w-50px h-50px d-flex align-items-center justify-content-center">
+                            <span class="alt-font fw-700 text-dark-gray fs-15">{{ collection.productCount }}</span>
+                        </div>
                     </div>
                     <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">淨化控油系列</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">BIO REGULATION</span>
-                        <p class="lh-26">此護膚系列可淨化平衡肌膚油脂分泌，特別適合年輕及暗瘡皮膚。</p>
+                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">{{ collection.name }}</span>
+                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">查看產品</span>
                     </div>
-                </div>
+                </a>
             </div>
-            <!-- end product item -->
-            <!-- start product item -->
-            <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="豐營修護系列">
-                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">豐營修護系列</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">BIO PROTECTION</span>
-                        <p class="lh-26">專為乾性及敏感皮膚而設，有效保護及深層滋養肌膚。</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end product item -->
-            <!-- start product item -->
-            <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="活顔亮肌系列">
-                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">活顔亮肌系列</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">BIO VITA</span>
-                        <p class="lh-26">此抗衰老系列可保護肌膚年輕，改善皮膚彈性及亮度。</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end product item -->
-            <!-- start product item -->
-            <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="花露保濕系列">
-                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">花露保濕系列</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">Hydro Plus</span>
-                        <p class="lh-26">藴含透明質酸和多種有機花露的高效補水有機護膚系列。</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end product item -->
-            <!-- start product item -->
-            <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="能量產品">
-                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">能量產品</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">Energy Products</span>
-                        <p class="lh-26">七輪療效油、五行精油、心靈療癒油等能量產品。</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end product item -->
-            <!-- start product item -->
-            <div class="col mb-30px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <img src="https://placehold.co/755x510" alt="純露系列">
-                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-24 text-dark-gray alt-font d-block mb-5px">純露系列</span>
-                        <span class="text-uppercase fs-14 text-base-color fw-600 ls-1px mb-10px d-block">Hydrosol</span>
-                        <p class="lh-26">玫瑰純露、橙花純露、薰衣草純露、鼠尾草純露等。</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end product item -->
+            <!-- end collection item -->
+            {% endfor %}
         </div>
     </div>
 </section>

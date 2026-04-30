@@ -25,13 +25,27 @@ Revamping the old Jayanti official site (https://jayantihk.com/) with a new 11ty
 - **Instagram:** https://www.instagram.com/jayanti.organic/
 - **YouTube:** https://www.youtube.com/@jayanti5462
 
-### Product Lines
-1. **BIO REGULATION** - 有機浄化控油系列 (Purifying & Balancing)
-2. **BIO PROTECTION** - 有機豐營修護系列 (Nourishing & Repair)
-3. **BIO VITA** - 有機活顔亮肌系列 (Anti-aging & Brightening)
-4. **Hydro Plus** - 花露保濕系列 (Hydrating)
-5. **能量產品** - 七輪療效油、五行精油 (Energy Products)
-6. **純露系列** - Hydrosol Collection
+### Product Lines (from CSV — single source of truth)
+The product catalog is generated at build time from `data/product/wix_catalog_products.updated.csv`.
+
+| # | Collection | Products | Category |
+|---|------------|----------|----------|
+| 1 | **Bio Star 星級修護系列** | 30 | Skincare |
+| 2 | **Bio Angel 抗氧活肌系列** | 11 | Skincare |
+| 3 | **Bio Regulation 有機淨化控油系列** | 4 | Skincare |
+| 4 | **Bio Protection 有機豐營修護系列** | 4 | Skincare |
+| 5 | **Bio Vita 有機活顏亮肌系列** | 4 | Skincare |
+| 6 | **Hydrating Line 花露保濕系列** | 8 | Skincare |
+| 7 | **Naturac Lab Hydrosol** | 8 | Hydrosol |
+| 8 | **Pure Essential Oils 純精油** | 37 | Essential Oils |
+| 9 | **Pure Essential Oils Blends 複方純精油** | 35 | Essential Oils |
+| 10 | **7 Chakra 7脈輪精油** | 18 | Energy |
+| 11 | **Five Elements 五行屬性精油** | 6 | Energy |
+| 12 | **Western Zodiac Oil 12星座精油** | 12 | Energy |
+| 13 | **Healing Products** | 7 | Energy / Body |
+| 14 | **Organic Soaps 香梘** | 3 | Body Care |
+
+**Total: 187 products across 14 collections.**
 
 ### Certifications
 - ICEA Organic Certification (ICEA有機環保認證)
@@ -105,10 +119,11 @@ npm run serve    # Dev server with hot reload
 
 ## Content Source
 - Original content extracted from: https://github.com/justmover/jayanti-landing-src
-- Product data available in: `data/product/wix_catalog_products.checked.csv` 
+- Product data available in: `data/product/wix_catalog_products.updated.csv` (single source of truth) 
 
 ## Notes
-- Product page data is outdated and skipped as per requirements
+- Product catalog pages are generated dynamically from the CSV at build time
+- No pricing information is displayed (wholesale catalog)
 - Original site was built with Hugo
 - New site uses 11ty for better flexibility
 - All original images preserved in `src/images/original/`

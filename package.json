@@ -9,10 +9,18 @@
     "start": "eleventy --serve --watch",
     "debug": "DEBUG=* eleventy"
   },
-  "keywords": ["jayanti", "organic", "skincare", "hong-kong"],
+  "keywords": [
+    "jayanti",
+    "organic",
+    "skincare",
+    "hong-kong"
+  ],
   "author": "Just Move Limited",
   "license": "ISC",
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"
+  },
+  "dependencies": {
+    "csv-parse": "^6.2.1"
   }
 }

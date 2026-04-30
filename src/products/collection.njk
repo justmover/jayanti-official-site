@@ -1,0 +1,80 @@
+---
+pagination:
+  data: catalog
+  size: 1
+  alias: collection
+permalink: "products/{{ collection.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ collection.name }}"
+---
+
+<!-- start page title -->
+<section class="page-title-big-typography cover-background overflow-visible" style="background-image: url('/images/processed/about_banner_750.jpg')">
+    <div class="container">
+        <div class="row align-items-center justify-content-center small-screen">
+            <div class="col-lg-8 col-md-10 position-relative text-center page-title-extra-large" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <h1 class="alt-font text-white mb-0">{{ collection.name }}</h1>
+                <h2 class="text-white text-uppercase fs-20 ls-2px">共 {{ collection.productCount }} 款產品</h2>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end page title -->
+
+<!-- start breadcrumb -->
+<section class="pt-20px pb-20px border-bottom border-color-extra-medium-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb fs-14 mb-0">
+                        <li class="breadcrumb-item"><a href="/products/" class="text-dark-gray hover-text-base-color">產品介紹</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ collection.name }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end breadcrumb -->
+
+<!-- start products grid -->
+<section>
+    <div class="container">
+        <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 transition-inner-all justify-content-center mb-4" data-anime='{ "el": "childs", "translateY": [20, 0], "opacity": [0,1], "duration": 600, "delay": 300, "staggervalue": 150, "easing": "easeOutQuad" }'>
+            {% for product in collection.products %}
+            <!-- start product item -->
+            <div class="col mb-30px">
+                <div class="services-box-style-01 hover-box h-100">
+                    <div class="position-relative box-image border-radius-6px overflow-hidden">
+                        <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy" onerror="this.src='https://placehold.co/755x510?text=Jayanti'" style="width:100%; height:auto; aspect-ratio:755/510; object-fit:cover;">
+                        <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
+                    </div>
+                    <div class="p-25px last-paragraph-no-margin text-center">
+                        <span class="fs-20 text-dark-gray alt-font d-block mb-5px">{{ product.name }}</span>
+                        {% if product.shortDescription %}
+                        <p class="lh-26 fs-14 text-medium-gray">{{ product.shortDescription }}</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <!-- end product item -->
+            {% endfor %}
+        </div>
+
+        <!-- back to products -->
+        <div class="row justify-content-center mt-20px mb-50px">
+            <div class="col-auto">
+                <a href="/products/" class="btn btn-medium btn-base-color btn-hover-animation-switch btn-round-edge btn-box-shadow">
+                    <span>
+                        <span class="btn-text"><i class="fa-solid fa-arrow-left fs-14 me-10px"></i>返回產品目錄</span>
+                        <span class="btn-icon"><i class="fa-solid fa-arrow-left fs-14"></i></span>
+                        <span class="btn-icon"><i class="fa-solid fa-arrow-left fs-14"></i></span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end products grid -->
