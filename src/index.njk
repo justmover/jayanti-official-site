@@ -187,108 +187,25 @@ title: 首頁
             </div>
         </div>
         <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 transition-inner-all justify-content-center mb-4" data-anime='{ "el": "childs", "translateY": [20, 0], "opacity": [0,1], "duration": 600, "delay": 300, "staggervalue": 300, "easing": "easeOutQuad" }'>
+            {% for collection in catalog.collections.slice(0, 6) %}
             <!-- start service item -->
-            <div class="col mb-20px">
+            <div class="col {% if loop.index <= 3 %}mb-20px{% else %}md-mb-20px{% endif %}">
                 <div class="services-box-style-01 hover-box">
                     <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="淨化控油系列">
+                        <a href="/products/{{ collection.slug }}/">
+                            <img src="{{ collection.image }}" alt="{{ collection.name }}" loading="lazy" onerror="this.src='https://placehold.co/755x510?text=Jayanti'" style="width:100%; height:auto; aspect-ratio:755/510; object-fit:cover;">
                             <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
                             <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
                         </a>
                     </div>
                     <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">淨化控油系列</span>
-                        <p class="lh-26">BIO REGULATION</p>
+                        <span class="fs-22 text-dark-gray alt-font">{{ collection.name }}</span>
+                        <p class="lh-26">{{ collection.productCount }} 款產品</p>
                     </div>
                 </div>
             </div>
             <!-- end service item -->
-            <!-- start service item -->
-            <div class="col mb-20px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="豐營修護系列">
-                            <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                            <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
-                        </a>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">豐營修護系列</span>
-                        <p class="lh-26">BIO PROTECTION</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end service item -->
-            <!-- start service item -->
-            <div class="col mb-20px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="活顔亮肌系列">
-                            <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                            <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
-                        </a>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">活顔亮肌系列</span>
-                        <p class="lh-26">BIO VITA</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end service item -->
-            <!-- start service item -->
-            <div class="col md-mb-20px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="花露保濕系列">
-                            <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                            <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
-                        </a>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">花露保濕系列</span>
-                        <p class="lh-26">Hydro Plus</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end service item -->
-            <!-- start service item -->
-            <div class="col md-mb-20px">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="能量產品">
-                            <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                            <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
-                        </a>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">能量產品</span>
-                        <p class="lh-26">七輪療效油</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end service item -->
-            <!-- start service item -->
-            <div class="col">
-                <div class="services-box-style-01 hover-box">
-                    <div class="position-relative box-image border-radius-6px overflow-hidden">
-                        <a href="/products/">
-                            <img src="https://placehold.co/755x510" alt="純露系列">
-                            <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
-                            <span class="d-flex justify-content-center align-items-center mx-auto icon-box absolute-middle-center z-index-1 w-65px h-65px rounded-circle border border-color-transparent-white border-1"><i class="bi bi-arrow-right-short text-white icon-very-medium d-flex"></i></span>
-                        </a>
-                    </div>
-                    <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-22 text-dark-gray alt-font">純露系列</span>
-                        <p class="lh-26">Hydrosol</p>
-                    </div>
-                </div>
-            </div>
-            <!-- end service item -->
+            {% endfor %}
         </div> 
     </div>
 </section>

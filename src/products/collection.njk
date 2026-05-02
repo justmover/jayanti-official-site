@@ -1,6 +1,6 @@
 ---
 pagination:
-  data: catalog
+  data: catalog.collections
   size: 1
   alias: collection
 permalink: "products/{{ collection.slug }}/"
@@ -52,10 +52,10 @@ eleventyComputed:
                         <div class="box-overlay bg-gradient-blue-ironstone-brown"></div>
                     </div>
                     <div class="p-25px last-paragraph-no-margin text-center">
-                        <span class="fs-20 text-dark-gray alt-font d-block mb-5px">{{ product.name }}</span>
-                        {% if product.shortDescription %}
-                        <p class="lh-26 fs-14 text-medium-gray">{{ product.shortDescription }}</p>
+                        {% if product.code %}
+                        <span class="d-block fs-12 text-uppercase text-base-color fw-600 ls-1px mb-5px">{{ product.code }}</span>
                         {% endif %}
+                        <a href="/products/{{ collection.slug }}/{{ product.slug }}/" class="fs-20 text-dark-gray alt-font d-block mb-5px hover-text-base-color">{{ product.name }}</a>
                     </div>
                 </div>
             </div>

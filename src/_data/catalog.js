@@ -32,6 +32,28 @@ function truncate(text, maxLength) {
   return text.substring(0, maxLength).replace(/\s+\S*$/, '') + '...';
 }
 
+function cleanName(rawName) {
+  if (!rawName) return '';
+  let name = rawName.trim();
+  // Remove promotional phrases
+  name = name.replace(/[,，]?\s*買一送一/g, '');
+  name = name.replace(/[,，]?\s*Best Before\s*[:：]\s*\d{2}\/\d{2,4}(油?\d*(ml)?)?/gi, '');
+  name = name.replace(/[,，]?\s*Best Before\s*[:：]\s*\d{2}\/\d{2}/gi, '');
+  name = name.replace(/\s+/g, ' ').trim();
+  return name;
+}
+
+function parseCodeAndName(cleanedName) {
+  // Try to extract leading product code like BA03038, 84093R30, NL251007
+  const match = cleanedName.match(/^([A-Z0-9]{4,})(?:\s+|$)/);
+  if (match) {
+    const code = match[1];
+    const name = cleanedName.substring(code.length).trim();
+    return { code, name: name || cleanedName };
+  }
+  return { code: '', name: cleanedName };
+}
+
 module.exports = function() {
   const csvPath = path.join(__dirname, '../../data/product/wix_catalog_products.updated.csv');
   const csvContent = fs.readFileSync(csvPath, 'utf-8');
@@ -46,6 +68,7 @@ module.exports = function() {
   });
 
   const collectionsMap = {};
+  const allProducts = [];
 
   for (const row of records) {
     if (row.visible && row.visible.toUpperCase() !== 'TRUE') continue;
@@ -70,24 +93,53 @@ module.exports = function() {
     const plainDesc = stripHtml(row.description || '');
     const shortDesc = truncate(plainDesc, 140);
 
-    collectionsMap[collectionName].products.push({
-      name: row.name ? row.name.trim() : '',
+    const fullName = cleanName(row.name);
+    const { code, name } = parseCodeAndName(fullName);
+
+    const productSlug = slugify(fullName) || 'product';
+
+    const product = {
+      fullName: fullName,
+      code: code,
+      name: name || fullName,
+      slug: productSlug,
       description: plainDesc,
       shortDescription: shortDesc,
+      fullDescriptionHtml: row.description || '',
       image: imageUrl,
       sku: row.sku ? row.sku.trim() : ''
-    });
+    };
+
+    collectionsMap[collectionName].products.push(product);
   }
 
   // Convert to array, sort by product count desc
   const collections = Object.values(collectionsMap)
     .sort((a, b) => b.products.length - a.products.length);
 
-  // Add metadata to each collection
+  // Add metadata to each collection and build allProducts list
   for (const col of collections) {
     col.image = col.products[0]?.image || '';
     col.productCount = col.products.length;
+
+    for (const product of col.products) {
+      // Ensure unique slug within collection
+      const existing = allProducts.filter(p => p.collection.slug === col.slug && p.slug === product.slug);
+      if (existing.length > 0) {
+        product.slug = `${product.slug}-${existing.length + 1}`;
+      }
+
+      product.collection = {
+        name: col.name,
+        slug: col.slug
+      };
+
+      allProducts.push(product);
+    }
   }
 
-  return collections;
+  return {
+    collections: collections,
+    allProducts: allProducts
+  };
 };

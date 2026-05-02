@@ -1,0 +1,92 @@
+---
+pagination:
+  data: catalog.allProducts
+  size: 1
+  alias: product
+permalink: "products/{{ product.collection.slug }}/{{ product.slug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ product.fullName }}"
+---
+
+<!-- start page title -->
+<section class="page-title-big-typography cover-background overflow-visible" style="background-image: url('/images/processed/about_banner_750.jpg')">
+    <div class="container">
+        <div class="row align-items-center justify-content-center small-screen">
+            <div class="col-lg-8 col-md-10 position-relative text-center page-title-extra-large" data-anime='{ "el": "childs", "translateY": [30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "staggervalue": 300, "easing": "easeOutQuad" }'>
+                <h1 class="alt-font text-white mb-0">{{ product.collection.name }}</h1>
+                <h2 class="text-white text-uppercase fs-20 ls-2px">產品詳情</h2>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end page title -->
+
+<!-- start breadcrumb -->
+<section class="pt-20px pb-20px border-bottom border-color-extra-medium-gray">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb fs-14 mb-0">
+                        <li class="breadcrumb-item"><a href="/products/" class="text-dark-gray hover-text-base-color">產品介紹</a></li>
+                        <li class="breadcrumb-item"><a href="/products/{{ product.collection.slug }}/" class="text-dark-gray hover-text-base-color">{{ product.collection.name }}</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- end breadcrumb -->
+
+<!-- start product detail -->
+<section class="pt-60px pb-60px">
+    <div class="container">
+        <div class="row align-items-start">
+            <!-- product image -->
+            <div class="col-lg-5 col-md-6 mb-40px md-mb-30px" data-anime='{ "translateX": [-30, 0], "opacity": [0,1], "duration": 600, "delay": 0, "easing": "easeOutQuad" }'>
+                <div class="position-relative border-radius-6px overflow-hidden box-shadow-large">
+                    <img src="{{ product.image }}" alt="{{ product.fullName }}" loading="lazy" onerror="this.src='https://placehold.co/755x510?text=Jayanti'" style="width:100%; height:auto;">
+                </div>
+            </div>
+            <!-- product info -->
+            <div class="col-lg-7 col-md-6 ps-40px lg-ps-30px md-ps-15px" data-anime='{ "translateX": [30, 0], "opacity": [0,1], "duration": 600, "delay": 200, "easing": "easeOutQuad" }'>
+                {% if product.code %}
+                <span class="fs-13 text-uppercase text-base-color fw-700 ls-2px d-block mb-10px">{{ product.code }}</span>
+                {% endif %}
+                <h2 class="alt-font fw-500 text-dark-gray ls-minus-1px mb-20px">{{ product.name }}</h2>
+                <div class="bg-gradient-solitude-blue-fair-pink border-radius-6px p-30px mb-30px">
+                    <span class="fs-16 text-dark-gray fw-600 mb-10px d-block">產品系列</span>
+                    <a href="/products/{{ product.collection.slug }}/" class="fs-15 text-base-color hover-text-dark-gray">{{ product.collection.name }}</a>
+                </div>
+                <div class="row g-0">
+                    <div class="col-12">
+                        <a href="/products/{{ product.collection.slug }}/" class="btn btn-medium btn-base-color btn-hover-animation-switch btn-round-edge btn-box-shadow me-15px xs-me-0 xs-mb-15px">
+                            <span>
+                                <span class="btn-text"><i class="fa-solid fa-arrow-left fs-14 me-10px"></i>返回系列</span>
+                                <span class="btn-icon"><i class="fa-solid fa-arrow-left fs-14"></i></span>
+                                <span class="btn-icon"><i class="fa-solid fa-arrow-left fs-14"></i></span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- full description -->
+        {% if product.fullDescriptionHtml %}
+        <div class="row mt-40px">
+            <div class="col-12">
+                <div class="border-top border-color-extra-medium-gray pt-40px">
+                    <h4 class="alt-font fw-500 text-dark-gray ls-minus-1px mb-25px">產品介紹</h4>
+                    <div class="product-description fs-16 lh-28 text-medium-gray">
+                        {{ product.fullDescriptionHtml | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+<!-- end product detail -->
