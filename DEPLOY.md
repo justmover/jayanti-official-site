@@ -19,7 +19,7 @@
 
 ## 1. Prerequisites
 
-- You have admin access to the GitHub repo: `https://github.com/justmover/jayanti-landing-public`
+- You have admin access to the GitHub repo: `https://github.com/justmover/jayanti-official-site`
 - You have access to the **Cloudflare** dashboard for `jayantihk.com`
 - The repo is (or will be made) **Public** — GitHub Free requires public repos for Pages. *(If the repo is private, upgrade to GitHub Pro or use a different host.)*
 
@@ -31,7 +31,7 @@ The project currently has no remote. Connect it to the existing repo and push:
 
 ```bash
 # Add the remote
-git remote add origin https://github.com/justmover/jayanti-landing-public.git
+git remote add origin https://github.com/justmover/jayanti-official-site.git
 
 # Fetch the old history (optional, to avoid force-push if you want to preserve)
 git fetch origin
@@ -48,7 +48,7 @@ git push -u origin main --force
 
 ### 3.1 Enable GitHub Actions as the build source
 
-1. Go to the repo on GitHub: `https://github.com/justmover/jayanti-landing-public`
+1. Go to the repo on GitHub: `https://github.com/justmover/jayanti-official-site`
 2. Click **Settings** → **Pages** (in the left sidebar)
 3. Under **Build and deployment** → **Source**, select **GitHub Actions**
 4. Click **Save**
@@ -146,13 +146,12 @@ What this does:
 
 When the client approves the preview on `new.jayantihk.com` and you want to replace the existing site:
 
-### Step 1: Update the domain in GitHub
+### Step 1: Switch the production domain to the new repo
 
-1. Go to repo **Settings → Pages**
-2. Change **Custom domain** from `new.jayantihk.com` → `jayantihk.com`
-3. Click **Save**
+1. **Old repo** (`jayanti-landing-public`): Go to **Settings → Pages** → remove or change the custom domain so it no longer claims `jayantihk.com`
+2. **New repo** (`jayanti-official-site`): Go to **Settings → Pages** → change **Custom domain** from `new.jayantihk.com` → `jayantihk.com` → click **Save**
 
-### Step 2: Update the CNAME file in the repo
+### Step 2: Update the CNAME file in the new repo
 
 ```bash
 # Edit src/CNAME
@@ -187,6 +186,8 @@ git push origin main
 
 GitHub will automatically provision an HTTPS certificate for `jayantihk.com`. This can take 5–30 minutes. Once the **Enforce HTTPS** checkbox becomes available/ticked, you're fully live.
 
+> **Note:** The old site remains available at `justmover.github.io/jayanti-landing-public` (or its previous custom domain) for comparison until you decide to archive it.
+
 ---
 
 ## 8. Troubleshooting
@@ -218,5 +219,5 @@ npm run deploy
 dig new.jayantihk.com +short
 
 # Check GitHub Pages build status
-# → Go to https://github.com/justmover/jayanti-landing-public/actions
+# → Go to https://github.com/justmover/jayanti-official-site/actions
 ```
