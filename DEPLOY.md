@@ -27,20 +27,28 @@
 
 ## 2. Push Code to GitHub
 
-The project currently has no remote. Connect it to the existing repo and push:
+This is a **new repo** for the revamped site. The old site remains untouched at `justmover/jayanti-landing-public` for comparison.
+
+### Create the new repo on GitHub
+
+1. Go to GitHub → click **+** → **New repository**
+2. Name it: `jayanti-official-site`
+3. Make it **Public** (required for GitHub Pages on free accounts)
+4. Do **NOT** initialize with README / .gitignore (we already have them)
+5. Click **Create repository**
+
+### Push the revamped code
 
 ```bash
-# Add the remote
+# Remove old remote if you already added it
+git remote remove origin 2>/dev/null || true
+
+# Add the new remote
 git remote add origin https://github.com/justmover/jayanti-official-site.git
 
-# Fetch the old history (optional, to avoid force-push if you want to preserve)
-git fetch origin
-
-# Push the new site to main (this will overwrite the old site code in the repo)
-git push -u origin main --force
+# Push the revamped site
+git push -u origin main
 ```
-
-> **Note:** This replaces the code in the repo. The old site files are preserved in Git history.
 
 ---
 
