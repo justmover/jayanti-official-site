@@ -48,7 +48,7 @@ The product catalog is generated at build time from `data/product/wix_catalog_pr
 **Total: 187 products across 14 collections.**
 
 ### Certifications
-- ICEA Organic Certification (ICEA有機環保認證)
+- ICEA Organic Certification (DCO 有機認證)
 - Dermatologically Tested (通過皮膚測試)
 - Hypoallergenic Tested (通過防過敏測試)
 - Not Tested on Animals (無動物測試)

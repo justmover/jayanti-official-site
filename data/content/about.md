@@ -26,7 +26,7 @@ Our commitment to safeguarding the environment continues in the use of 100% recy
 
 | Certification | Description |
 |--------------|-------------|
-| ICEA Certified | ICEA有機環保認證 |
+| Certified by DCO | DCO 有機認證 |
 | Dermatologically Tested | 通過皮膚測試 |
 | Hypoallergenic Tested | 通過防過敏測試 |
 | Not Tested on Animals | 無動物測試 |
