@@ -127,3 +127,17 @@ npm run serve    # Dev server with hot reload
 - Original site was built with Hugo
 - New site uses 11ty for better flexibility
 - All original images preserved in `src/images/original/`
+
+## Agent skills
+
+### Issue tracker
+
+Issues are tracked in GitHub Issues for `justmover/jayanti-official-site` (via `gh`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Uses the default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
