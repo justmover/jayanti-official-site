@@ -1,7 +1,7 @@
 ---
 title: "氣能掃描"
 layout: "gdv"
-youtube_link: "https://www.youtube.com/embed/VfT6OxTT-U4"
+youtube_link: "https://www.youtube.com/embed/rfxNpGXxzok"
 ---
 
 ## GDV 氣能掃描檢測
@@ -9,7 +9,7 @@ youtube_link: "https://www.youtube.com/embed/VfT6OxTT-U4"
 GDV (Gas Discharge Visualization) 氣能掃描是一種先進的能量檢測技術，能夠測量和分析人體的能量場狀態。
 
 ### Introduction Video
-- YouTube Embed: `https://www.youtube.com/embed/VfT6OxTT-U4`
+- YouTube Embed: `https://www.youtube.com/embed/rfxNpGXxzok`
 
 ---
 
