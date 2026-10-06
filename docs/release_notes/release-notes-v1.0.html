@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jayanti 賽雅媞官方網站 版本更新說明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+        .intro {
+            color: #666;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        article {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        article:last-child {
+            border-bottom: none;
+        }
+        .version-header {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .version-number {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0066cc;
+        }
+        .version-date {
+            font-size: 14px;
+            color: #888;
+        }
+        .current-badge {
+            display: inline-block;
+            font-size: 12px;
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        .version-summary {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 20px 0 12px 0;
+            padding-left: 12px;
+            border-left: 3px solid;
+        }
+        h3.added { border-color: #4caf50; color: #2e7d32; }
+        h3.fixed { border-color: #f44336; color: #c62828; }
+        h3.changed { border-color: #ff9800; color: #ef6c00; }
+        h3.internal { border-color: #9e9e9e; color: #616161; }
+        h3.notes { border-color: #2196f3; color: #1565c0; }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+        li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #999;
+        }
+        li strong {
+            color: #1a1a1a;
+        }
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "SF Mono", "Monaco", "Inconsolata", "Fira Code", monospace;
+            font-size: 0.9em;
+        }
+        .issue-ref {
+            color: #0066cc;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Jayanti 賽雅媞官方網站 版本更新說明</h1>
+        <p class="intro">本文件記錄 Jayanti 賽雅媞官方網站（jayantihk.com 的 11ty 重建版本）的版本更新，最新版本排在最前。</p>
+
+        <article>
+            <div class="version-header">
+                <span class="version-number">v1.0</span>
+                <span class="version-date">2026-10-06</span>
+                <span class="current-badge">最新版本</span>
+            </div>
+            <p class="version-summary">全新官方網站首個版本，並包括 2026 年 9 月客戶要求的氣能掃描頁面及產品目錄更新。</p>
+
+            <h3 class="added">新增功能</h3>
+            <ul>
+                <li><strong>全新官方網站。</strong>以 11ty 及 Crafto Beauty Salon 主題重建 jayantihk.com，包括首頁、關於JAYANTI、氣能掃描、產品介紹及公司資料五個頁面。</li>
+                <li><strong>以 CSV 生成的批發產品目錄。</strong>網站建置時從 <code>data/product/wix_catalog_products.updated.csv</code> 讀取產品資料，提供產品系列總覽、各系列頁面，以及顯示產品編號和完整介紹的產品詳情頁。目錄不顯示價格。</li>
+                <li><strong>氣能掃描「生活方式」項目。</strong>在「檢測範圍」部分新增「生活方式」卡片，配以 GDV 生活方式圖像。</li>
+                <li><strong>Naturac Lab 新增 4 款產品：</strong>
+                    NL261002 Balancing &amp; Lightening Aroma Face Oil 調亮浄白面部精華油 30ml；
+                    NL261001 Anti Age &amp; Regenerating Aroma Face Oil 逆齡再生面部精華油 30ml；
+                    NL251009 Centifolia Rose Hydrosol 千葉玫瑰純露 150ml；
+                    NL251010 Australian Sandalwood Hydrosol 澳洲檀香純露 150ml。</li>
+                <li><strong>Healing Products 心靈療癒產品新增 2 款產品：</strong>
+                    BA03095 Zen Awakening Hydrosol 禪悅覺醒純露 220ml；
+                    BA03094 Zen Rosa Hydrosol 禪悅玫瑰純露 220ml。</li>
+            </ul>
+
+            <h3 class="changed">調整項目</h3>
+            <ul>
+                <li><strong>更換氣能掃描影片。</strong>氣能掃描頁面改為嵌入 https://www.youtube.com/watch?v=rfxNpGXxzok。</li>
+                <li><strong>「壓力水平」改為「壓力分析」。</strong>卡片改名，並換上新的 GDV 分析截圖，涵蓋壓力、能量、自律神經平衡、抗逆力及能量儲備。</li>
+                <li><strong>「Naturac Lab Hydrosol」改名為「Naturac Lab」。</strong>此系列現時同時包括純露及面部精華油。網址由 <code>/products/naturac-lab-hydrosol/</code> 改為 <code>/products/naturac-lab/</code>。</li>
+                <li><strong>「Healing Products」改名為「Healing Products 心靈療癒產品」。</strong>網址 <code>/products/healing-products/</code> 維持不變。</li>
+                <li><strong>3 款精油由「Pure Essential Oils Blends 複方純精油」移至「Pure Essential Oils 純精油」：</strong>BA03034 丁香、BA03036 檸檬香茅、BA03039 廣藿香。</li>
+                <li><strong>隱藏產品 46070。</strong>全效喚肌修護精華 + Hydro Plus Hydrosol 套裝不再於目錄中顯示。</li>
+                <li><strong>DCO 有機認證。</strong>原本提及 ICEA 認證的地方改為顯示 DCO 有機認證，首頁亦改用 DCO 標誌。</li>
+                <li><strong>放大產品編號。</strong>產品列表頁面上的產品編號字體加大。</li>
+            </ul>
+
+            <h3 class="internal">內部·維運（非使用者可見）</h3>
+            <ul>
+                <li>透過 GitHub Actions 自動部署至 GitHub Pages，自訂網域為 <code>new.jayantihk.com</code>，步驟詳見 <code>DEPLOY.md</code>。</li>
+                <li>補回缺少的圖示字型（Font Awesome、Bootstrap Icons、Themify），並以 Font Awesome 取代 Feather 圖示。</li>
+                <li>將 <code>AGENT.md</code> 改名為 <code>AGENTS.md</code>，並在 <code>docs/agents/</code> 加入 agent skills 設定。</li>
+            </ul>
+
+            <h3 class="notes">注意事項</h3>
+            <ul>
+                <li>產品目錄現有 14 個系列，共 192 款可見產品。</li>
+                <li>如有連結或書籤指向 <code>/products/naturac-lab-hydrosol/</code>，請更新為 <code>/products/naturac-lab/</code>。舊網址不會自動轉址。</li>
+                <li>6 款新產品的介紹及圖片取自 jayantiorganic.com 的產品頁面，圖片經 Wix CDN 載入。</li>
+            </ul>
+        </article>
+
+    </div>
+</body>
+</html>
