@@ -30,22 +30,22 @@ The product catalog is generated at build time from `data/product/wix_catalog_pr
 
 | # | Collection | Products | Category |
 |---|------------|----------|----------|
-| 1 | **Bio Star 星級修護系列** | 30 | Skincare |
+| 1 | **Bio Star 星級修護系列** | 29 | Skincare |
 | 2 | **Bio Angel 抗氧活肌系列** | 11 | Skincare |
 | 3 | **Bio Regulation 有機淨化控油系列** | 4 | Skincare |
 | 4 | **Bio Protection 有機豐營修護系列** | 4 | Skincare |
 | 5 | **Bio Vita 有機活顏亮肌系列** | 4 | Skincare |
 | 6 | **Hydrating Line 花露保濕系列** | 8 | Skincare |
-| 7 | **Naturac Lab Hydrosol** | 8 | Hydrosol |
-| 8 | **Pure Essential Oils 純精油** | 37 | Essential Oils |
-| 9 | **Pure Essential Oils Blends 複方純精油** | 35 | Essential Oils |
+| 7 | **Naturac Lab** | 12 | Hydrosol / Face Oil |
+| 8 | **Pure Essential Oils 純精油** | 40 | Essential Oils |
+| 9 | **Pure Essential Oils Blends 複方純精油** | 32 | Essential Oils |
 | 10 | **7 Chakra 7脈輪精油** | 18 | Energy |
 | 11 | **Five Elements 五行屬性精油** | 6 | Energy |
 | 12 | **Western Zodiac Oil 12星座精油** | 12 | Energy |
-| 13 | **Healing Products** | 7 | Energy / Body |
+| 13 | **Healing Products 心靈療癒產品** | 9 | Energy / Body |
 | 14 | **Organic Soaps 香梘** | 3 | Body Care |
 
-**Total: 187 products across 14 collections.**
+**Total: 192 visible products across 14 collections.**
 
 ### Certifications
 - ICEA Organic Certification (DCO 有機認證)
